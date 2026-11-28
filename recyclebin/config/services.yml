@@ -1,0 +1,24 @@
+services:
+    bryxfr.recyclebin.store:
+        class: bryxfr\recyclebin\store
+        arguments: ['@dbal.conn', '%core.table_prefix%', '@config', '%core.root_path%']
+
+    bryxfr.recyclebin.restorer:
+        class: bryxfr\recyclebin\restorer
+        arguments: ['@dbal.conn', '@bryxfr.recyclebin.store', '%core.table_prefix%']
+
+    bryxfr.recyclebin.resync:
+        class: bryxfr\recyclebin\resync
+        arguments: ['@dbal.conn', '@config', '@cache.driver', '@auth', '@user', '@dispatcher', '%core.root_path%', '%core.php_ext%', '%core.table_prefix%']
+
+    bryxfr.recyclebin.listener:
+        class: bryxfr\recyclebin\event\listener
+        arguments: ['@bryxfr.recyclebin.store', '@dbal.conn', '@auth', '@request', '@user', '%core.table_prefix%']
+        tags: [{ name: event.listener }]
+
+    bryxfr.recyclebin.cron.purge:
+        class: bryxfr\recyclebin\cron\task\purge
+        arguments: ['@config', '@dbal.conn', '@bryxfr.recyclebin.store', '%core.table_prefix%']
+        calls:
+            - [set_name, [bryxfr.recyclebin.cron.purge]]
+        tags: [{ name: cron.task }]

@@ -1,0 +1,9 @@
+{% if loops.bryxfr_readreceipts|length %}
+	<p class="author">
+		<strong>{{ lang('READRECEIPTS') ~ lang('COLON') }}</strong>
+		{% for receipt in loops.bryxfr_readreceipts %}
+			<br>{{ receipt.NAME_FULL }} <i class="icon {{ receipt.ICON }} fa-fw" aria-hidden="true"></i> {{ receipt.STATUS }}
+		{% endfor %}
+		{% if READRECEIPTS_MORE %}<br>{{ READRECEIPTS_MORE }}{% endif %}
+	</p>
+{% endif %}

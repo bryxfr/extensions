@@ -1,0 +1,29 @@
+# SEO URLs for phpBB (bryxfr/seourls)
+# Paste these lines in the .htaccess file at the root of your board, inside <IfModule mod_rewrite.c>,
+# right after "RewriteEngine on" and BEFORE the phpBB rules that send other requests to app.php.
+
+RewriteRule ^f([0-9]+)p([0-9]+)(-[^/]*)?/?$ viewforum.php?f=$1&start=$2 [NC,QSA,L]
+RewriteRule ^f([0-9]+)(-[^/]*)?/?$ viewforum.php?f=$1 [NC,QSA,L]
+RewriteRule ^t([0-9]+)p([0-9]+)(-[^/]*)?/?$ viewtopic.php?t=$1&start=$2 [NC,QSA,L]
+RewriteRule ^t([0-9]+)(-[^/]*)?/?$ viewtopic.php?t=$1 [NC,QSA,L]
+RewriteRule ^g([0-9]+)p([0-9]+)(-[^/]*)?/?$ memberlist.php?mode=group&g=$1&start=$2 [NC,QSA,L]
+RewriteRule ^g([0-9]+)(-[^/]*)?/?$ memberlist.php?mode=group&g=$1 [NC,QSA,L]
+RewriteRule ^u([0-9]+)(-[^/]*)?/?$ memberlist.php?mode=viewprofile&u=$1 [NC,QSA,L]
+RewriteRule ^p([0-9]+)/?$ viewtopic.php?p=$1 [NC,QSA,L]
+RewriteRule ^memberlist/?$ memberlist.php [NC,QSA,L]
+RewriteRule ^staff/?$ memberlist.php?mode=team [NC,QSA,L]
+RewriteRule ^contact/?$ memberlist.php?mode=contactadmin [NC,QSA,L]
+RewriteRule ^viewonline/?$ viewonline.php [NC,QSA,L]
+RewriteRule ^search/?$ search.php [NC,QSA,L]
+RewriteCond %{QUERY_STRING} (^|&)logout(=|&|$)
+RewriteRule ^login/?$ ucp.php?mode=logout [NC,QSA,L]
+RewriteRule ^login/?$ ucp.php?mode=login [NC,QSA,L]
+RewriteRule ^register/?$ ucp.php?mode=register [NC,QSA,L]
+RewriteRule ^terms/?$ ucp.php?mode=terms [NC,QSA,L]
+RewriteRule ^privacy/?$ ucp.php?mode=privacy [NC,QSA,L]
+RewriteRule ^profile/?$ ucp.php [NC,QSA,L]
+RewriteRule ^privmsg/?$ ucp.php?i=pm [NC,QSA,L]
+RewriteRule ^post/?$ posting.php [NC,QSA,L]
+RewriteRule ^report/?$ report.php [NC,QSA,L]
+RewriteRule ^modcp/?$ mcp.php [NC,QSA,L]
+RewriteRule ^download/?$ download/file.php [NC,QSA,L]

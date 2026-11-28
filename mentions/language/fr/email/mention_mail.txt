@@ -1,0 +1,13 @@
+Subject: Vous avez été mentionné
+
+Bonjour,
+
+Vous recevez cette notification car « {AUTHOR_NAME} » vous a mentionné dans le sujet « {TOPIC_TITLE} » sur « {SITENAME} ».
+
+Pour consulter le message dans lequel vous êtes mentionné, cliquez sur le lien suivant :
+{U_LINK_TO_TOPIC}
+
+Pour ne plus recevoir ces e-mails, configurez vos paramètres de notification depuis le lien suivant :
+{U_NOTIFICATION_SETTINGS}
+
+{EMAIL_SIG}

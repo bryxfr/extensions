@@ -1,0 +1,15 @@
+/* Member avatars: round thumbnail before the name (member list, team page). */
+.memberavatar {
+	display: inline-block;
+	margin-inline-end: 6px;
+	vertical-align: middle;
+}
+
+.memberavatar img {
+	display: block;
+	width: 32px;
+	height: 32px;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+}

@@ -1,0 +1,5 @@
+services:
+    bryxfr.memberavatar.listener:
+        class: bryxfr\memberavatar\event\listener
+        arguments: ['@user', '@path_helper', '@config', '@template', '@request']
+        tags: [{ name: event.listener }]

@@ -1,0 +1,25 @@
+{
+	"name": "bryxfr/recyclebin",
+	"type": "phpbb-extension",
+	"description": "Recycle bin: permanently deleted topics, posts, attachments, private messages and forums are kept for 30 days (configurable) and can be restored from the ACP. Deleted users never go to the recycle bin.",
+	"homepage": "https://github.com/bryxfr/extensions",
+	"version": "1.0.0",
+	"time": "2026-11-28",
+	"license": "GPL-2.0-only",
+	"authors": [
+		{
+			"name": "Bryx",
+			"homepage": "https://github.com/bryxfr",
+			"role": "Developer"
+		}
+	],
+	"require": {
+		"php": ">=8.1"
+	},
+	"extra": {
+		"display-name": "Recycle Bin",
+		"soft-require": {
+			"phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
+		}
+	}
+}

@@ -1,0 +1,9 @@
+{% if S_READRECEIPTS_PREFS %}
+	<dl>
+		<dt><label for="bryxfr_readreceipts1">{{ lang('READRECEIPTS_SHARE') ~ lang('COLON') }}</label><br><span>{{ lang('READRECEIPTS_SHARE_EXPLAIN') }}</span></dt>
+		<dd>
+			<label for="bryxfr_readreceipts1"><input type="radio" name="bryxfr_readreceipts" id="bryxfr_readreceipts1" value="1"{% if S_READRECEIPTS_SHARE %} checked="checked"{% endif %}> {{ lang('YES') }}</label>
+			<label for="bryxfr_readreceipts0"><input type="radio" name="bryxfr_readreceipts" id="bryxfr_readreceipts0" value="0"{% if not S_READRECEIPTS_SHARE %} checked="checked"{% endif %}> {{ lang('NO') }}</label>
+		</dd>
+	</dl>
+{% endif %}

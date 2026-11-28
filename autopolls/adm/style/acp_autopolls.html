@@ -1,0 +1,54 @@
+<!-- INCLUDE overall_header.html -->
+
+<h1>{L_ACP_AUTOPOLLS_TITLE}</h1>
+
+<p>{L_ACP_AUTOPOLLS_EXPLAIN}</p>
+
+<!-- IF S_ERROR -->
+<div class="errorbox" role="alert"><h3>{L_WARNING}</h3><p>{ERROR_MSG}</p></div>
+<!-- ENDIF -->
+<form id="autopolls_settings" method="post" action="{U_ACTION}">
+	<fieldset>
+		<legend><i class="icon fa fa-cog fa-fw" aria-hidden="true"></i> {L_SETTINGS}</legend>
+		<dl>
+			<dt><label for="enabled">{L_AUTOPOLLS_ENABLED}{L_COLON}</label><br /><span id="enabled_explain">{L_AUTOPOLLS_ENABLED_EXPLAIN}</span></dt>
+			<dd><label><input type="radio" class="radio" id="enabled" aria-describedby="enabled_explain" name="enabled" value="1"<!-- IF ENABLED --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+				<label><input type="radio" class="radio" aria-describedby="enabled_explain" name="enabled" value="0"<!-- IF not ENABLED --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd>
+		</dl>
+		<dl>
+			<dt><label for="forum_ids">{L_AUTOPOLLS_FORUMS}{L_COLON}</label><br /><span id="forum_ids_explain">{L_AUTOPOLLS_FORUMS_EXPLAIN}</span></dt>
+			<dd><select id="forum_ids" aria-describedby="forum_ids_explain" name="forum_ids[]" multiple="multiple" size="10">{FORUM_OPTIONS}</select></dd>
+		</dl>
+	</fieldset>
+	<fieldset>
+		<legend><i class="icon fa fa-bar-chart fa-fw" aria-hidden="true"></i> {L_AUTOPOLLS_POLL}</legend>
+		<dl>
+			<dt><strong>{L_AUTOPOLLS_POLL_TITLE}{L_COLON}</strong><br /><span>{L_AUTOPOLLS_POLL_TITLE_EXPLAIN}</span></dt>
+			<dd><strong>{L_AUTOPOLLS_TOPIC_TITLE_VALUE}</strong></dd>
+		</dl>
+		<dl>
+			<dt><label for="poll_options">{L_AUTOPOLLS_POLL_OPTIONS}{L_COLON}</label><br /><span id="poll_options_explain">{L_AUTOPOLLS_POLL_OPTIONS_EXPLAIN}</span></dt>
+			<dd><textarea id="poll_options" aria-describedby="poll_options_explain poll_options_limit" name="poll_options" rows="8" cols="60">{POLL_OPTIONS}</textarea><br /><span id="poll_options_limit">{L_AUTOPOLLS_MAX_ALLOWED}{L_COLON} {MAX_POLL_OPTIONS}</span></dd>
+		</dl>
+		<dl>
+			<dt><label for="poll_length">{L_AUTOPOLLS_POLL_LENGTH}{L_COLON}</label><br /><span id="poll_length_explain">{L_AUTOPOLLS_POLL_LENGTH_EXPLAIN}</span></dt>
+			<dd><input type="number" min="0" max="365" id="poll_length" aria-describedby="poll_length_explain" name="poll_length" value="{POLL_LENGTH}" /></dd>
+		</dl>
+		<dl>
+			<dt><label for="poll_max_options">{L_AUTOPOLLS_POLL_MAX_OPTIONS}{L_COLON}</label></dt>
+			<dd><input type="number" min="1" max="{MAX_POLL_OPTIONS}" id="poll_max_options" name="poll_max_options" value="{POLL_MAX_OPTIONS}" /></dd>
+		</dl>
+		<dl>
+			<dt><label for="poll_vote_change">{L_AUTOPOLLS_VOTE_CHANGE}{L_COLON}</label></dt>
+			<dd><label><input type="radio" class="radio" id="poll_vote_change" name="poll_vote_change" value="1"<!-- IF POLL_VOTE_CHANGE --> checked="checked"<!-- ENDIF --> /> {L_YES}</label>
+				<label><input type="radio" class="radio" name="poll_vote_change" value="0"<!-- IF not POLL_VOTE_CHANGE --> checked="checked"<!-- ENDIF --> /> {L_NO}</label></dd>
+		</dl>
+	</fieldset>
+	<fieldset class="submit-buttons">
+		<button class="button1" type="submit" name="submit" value="1"><i class="icon fa fa-floppy-o fa-fw" aria-hidden="true"></i> {L_SUBMIT}</button>
+		<button class="button2" type="reset"><i class="icon fa fa-undo fa-fw" aria-hidden="true"></i> {L_RESET}</button>
+		{S_FORM_TOKEN}
+	</fieldset>
+</form>
+
+<!-- INCLUDE overall_footer.html -->

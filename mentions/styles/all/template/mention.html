@@ -1,0 +1,5 @@
+{% if U_AJAX_MENTION_URL %}
+	{# Editor settings; mention.js loads Tribute and its stylesheets only on the first focus of the textarea. #}
+	<div id="mentions-config" hidden data-url="{{ U_AJAX_MENTION_URL|e('html_attr') }}" data-assets="{{ MENTIONS_ASSETS_PATH|e('html_attr') }}" data-version="{{ T_ASSETS_VERSION|e('html_attr') }}" data-min-length="{{ MIN_MENTION_LENGTH|e('html_attr') }}" data-no-match="{{ lang('MENTION_NO_MATCH')|e('html_attr') }}" data-list-label="{{ lang('MENTION_LIST_LABEL')|e('html_attr') }}"></div>
+	{% INCLUDEJS '@bryxfr_mentions/js/mention.js' %}
+{% endif %}

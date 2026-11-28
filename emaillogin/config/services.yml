@@ -1,0 +1,6 @@
+services:
+    bryxfr.emaillogin.listener:
+        class: bryxfr\emaillogin\event\listener
+        arguments: ['@config', '@dbal.conn', '@request', '@user', '@template', '@language', '%core.root_path%', '%core.php_ext%']
+        tags:
+            - { name: event.listener }

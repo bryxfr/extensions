@@ -1,0 +1,55 @@
+{% include 'overall_header.html' %}
+
+<h1>{{ lang('ACP_RECYCLEBIN') }}</h1>
+
+<p>{{ lang('ACP_RECYCLEBIN_EXPLAIN', RECYCLEBIN_DAYS) }}</p>
+
+<table class="table1 zebra-table">
+	<thead>
+		<tr>
+			<th scope="col">{{ lang('ACP_RECYCLEBIN_ITEM') }}</th>
+			<th scope="col">{{ lang('FORUM') }}</th>
+			<th scope="col">{{ lang('ACP_RECYCLEBIN_DELETED_BY') }}</th>
+			<th scope="col">{{ lang('ACP_RECYCLEBIN_EXPIRES') }}</th>
+			<th scope="col">{{ lang('ACTION') }}</th>
+		</tr>
+	</thead>
+	<tbody>
+	{% for item in loops.recyclebin_items %}
+		<tr>
+			<td><strong>{{ item.TYPE }}</strong>{{ lang('COLON') }} {{ item.LABEL }}{% if item.COUNT > 1 %}<br /><span class="explain">{{ lang('ACP_RECYCLEBIN_COUNT', item.COUNT) }}</span>{% endif %}</td>
+			<td>{{ item.FORUM }}</td>
+			<td>{{ item.DELETED_BY }}<br /><span class="explain">{{ item.DATE }}</span></td>
+			<td>{{ item.EXPIRES }}</td>
+			<td class="actions">
+				<a href="{{ item.U_RESTORE }}"><i class="icon fa fa-undo fa-fw" aria-hidden="true"></i> {{ lang('ACP_RECYCLEBIN_RESTORE') }}</a><br />
+				<a href="{{ item.U_DELETE }}"><i class="icon fa fa-times fa-fw" aria-hidden="true"></i> {{ lang('ACP_RECYCLEBIN_DELETE') }}</a>
+			</td>
+		</tr>
+	{% else %}
+		<tr>
+			<td colspan="5">{{ lang('ACP_RECYCLEBIN_EMPTY') }}</td>
+		</tr>
+	{% endfor %}
+	</tbody>
+</table>
+{% if loops.pagination|length %}
+<div class="pagination">
+	{% include 'pagination.html' %}
+</div>
+{% endif %}
+
+<form id="bryxfr-recyclebin-days" method="post" action="{{ U_ACTION }}">
+	<fieldset>
+		<legend><i class="icon fa fa-clock-o fa-fw" aria-hidden="true"></i> {{ lang('ACP_RECYCLEBIN_SETTINGS') }}</legend>
+		<dl>
+			<dt><label for="recyclebin_days">{{ lang('ACP_RECYCLEBIN_DAYS') }}{{ lang('COLON') }}</label><br /><span id="recyclebin_days_explain">{{ lang('ACP_RECYCLEBIN_DAYS_EXPLAIN', RECYCLEBIN_MAX_DAYS) }}</span></dt>
+			<dd><input id="recyclebin_days" name="recyclebin_days" type="number" min="1" max="{{ RECYCLEBIN_MAX_DAYS }}" value="{{ RECYCLEBIN_DAYS }}" aria-describedby="recyclebin_days_explain" /> {{ lang('DAYS') }}</dd>
+		</dl>
+	</fieldset>
+	<fieldset class="submit-buttons">
+		<button class="button1" type="submit" name="save_days" value="1"><i class="icon fa fa-floppy-o fa-fw" aria-hidden="true"></i> {{ lang('SUBMIT') }}</button>
+		{{ S_FORM_TOKEN }}
+	</fieldset>
+</form>
+{% include 'overall_footer.html' %}

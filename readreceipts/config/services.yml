@@ -1,0 +1,5 @@
+services:
+    bryxfr.readreceipts.listener:
+        class: bryxfr\readreceipts\event\listener
+        arguments: ['@config', '@dbal.conn', '@language', '@request', '@template', '@user']
+        tags: [{ name: event.listener }]

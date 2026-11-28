@@ -1,0 +1,25 @@
+{
+    "name": "bryxfr/autopolls",
+    "type": "phpbb-extension",
+    "description": "Adds a preset poll to every new topic of the selected forums: the question is the topic title and the choices are set in the ACP.",
+    "homepage": "https://github.com/bryxfr/extensions",
+    "version": "1.0.0",
+    "time": "2026-11-28",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Bryx",
+            "homepage": "https://github.com/bryxfr",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "extra": {
+        "display-name": "Automatic Polls",
+        "soft-require": {
+            "phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
+        }
+    }
+}

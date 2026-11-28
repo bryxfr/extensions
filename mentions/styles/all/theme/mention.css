@@ -1,0 +1,33 @@
+/* Mention suggestion list, loaded with Tribute on the first focus of the editor
+   (the mention itself is styled by the BBCode rendering). */
+.tribute-container {
+	min-width: 85px;
+}
+
+.tribute-container ul {
+	background: #efefef;
+}
+
+/* Active option: contrasted text and left bar; a coloured username keeps the member's colour. */
+.tribute-container li.highlight {
+	background: #ddd;
+	color: #105289;
+	box-shadow: inset 4px 0 0 currentColor;
+}
+
+/* List row: avatar (or empty placeholder) then username in the member's colour. */
+.tribute-container li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.tribute-container .mention-avatar {
+	display: inline-block;
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	object-fit: cover;
+	background: #ddd;
+}

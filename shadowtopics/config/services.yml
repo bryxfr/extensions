@@ -1,0 +1,16 @@
+services:
+    bryxfr.shadowtopics.repository:
+        class: bryxfr\shadowtopics\repository
+        arguments: ['@dbal.conn', '%core.table_prefix%', '%core.root_path%', '%core.php_ext%']
+
+    bryxfr.shadowtopics.listener:
+        class: bryxfr\shadowtopics\event\listener
+        arguments: ['@config', '@language']
+        tags: [{ name: event.listener }]
+
+    bryxfr.shadowtopics.cron.prune:
+        class: bryxfr\shadowtopics\cron\task\prune
+        arguments: ['@config', '@bryxfr.shadowtopics.repository']
+        calls:
+            - [set_name, [bryxfr.shadowtopics.cron.prune]]
+        tags: [{ name: cron.task }]

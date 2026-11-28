@@ -1,0 +1,13 @@
+Subject: You have been mentioned
+
+Hello,
+
+You were just mentioned by "{AUTHOR_NAME}" in "{TOPIC_TITLE}" at "{SITENAME}".
+
+To view the post you were mentioned in use this link:
+{U_LINK_TO_TOPIC}
+
+If you no longer wish to receive these emails, please update your notification settings here:
+{U_NOTIFICATION_SETTINGS}
+
+{EMAIL_SIG}

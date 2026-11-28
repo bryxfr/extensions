@@ -1,0 +1,10 @@
+services:
+    bryxfr.seourls.names:
+        class: bryxfr\seourls\names
+        arguments: ['@dbal.conn', '@auth']
+
+    bryxfr.seourls.listener:
+        class: bryxfr\seourls\event\listener
+        arguments: ['@config', '@bryxfr.seourls.names', '@request']
+        tags:
+            - { name: event.listener }

@@ -1,0 +1,30 @@
+# SEO URLs for phpBB (bryxfr/seourls)
+# Add these lines in the server block of your board, before the "location /" block.
+# If the board is in a sub folder (example: /forum/), add that folder before each pattern and each target.
+
+rewrite "(?i)^/f([0-9]+)p([0-9]+)(-[^/]*)?/?$" /viewforum.php?f=$1&start=$2 last;
+rewrite "(?i)^/f([0-9]+)(-[^/]*)?/?$" /viewforum.php?f=$1 last;
+rewrite "(?i)^/t([0-9]+)p([0-9]+)(-[^/]*)?/?$" /viewtopic.php?t=$1&start=$2 last;
+rewrite "(?i)^/t([0-9]+)(-[^/]*)?/?$" /viewtopic.php?t=$1 last;
+rewrite "(?i)^/g([0-9]+)p([0-9]+)(-[^/]*)?/?$" /memberlist.php?mode=group&g=$1&start=$2 last;
+rewrite "(?i)^/g([0-9]+)(-[^/]*)?/?$" /memberlist.php?mode=group&g=$1 last;
+rewrite "(?i)^/u([0-9]+)(-[^/]*)?/?$" /memberlist.php?mode=viewprofile&u=$1 last;
+rewrite "(?i)^/p([0-9]+)/?$" /viewtopic.php?p=$1 last;
+rewrite "(?i)^/memberlist/?$" /memberlist.php last;
+rewrite "(?i)^/staff/?$" /memberlist.php?mode=team last;
+rewrite "(?i)^/contact/?$" /memberlist.php?mode=contactadmin last;
+rewrite "(?i)^/viewonline/?$" /viewonline.php last;
+rewrite "(?i)^/search/?$" /search.php last;
+if ($args ~* "(^|&)logout(=|&|$)") {
+	rewrite "(?i)^/login/?$" /ucp.php?mode=logout last;
+}
+rewrite "(?i)^/login/?$" /ucp.php?mode=login last;
+rewrite "(?i)^/register/?$" /ucp.php?mode=register last;
+rewrite "(?i)^/terms/?$" /ucp.php?mode=terms last;
+rewrite "(?i)^/privacy/?$" /ucp.php?mode=privacy last;
+rewrite "(?i)^/profile/?$" /ucp.php last;
+rewrite "(?i)^/privmsg/?$" /ucp.php?i=pm last;
+rewrite "(?i)^/post/?$" /posting.php last;
+rewrite "(?i)^/report/?$" /report.php last;
+rewrite "(?i)^/modcp/?$" /mcp.php last;
+rewrite "(?i)^/download/?$" /download/file.php last;

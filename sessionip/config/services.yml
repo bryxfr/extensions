@@ -1,0 +1,11 @@
+services:
+    bryxfr.sessionip.listener:
+        class: bryxfr\sessionip\event\listener
+        arguments:
+            - '@config'
+            - '@request'
+            - '@dbal.conn'
+            - '@cache.driver'
+            - '@log'
+        tags:
+            - { name: event.listener }
