@@ -14,3 +14,9 @@ services:
         calls:
             - [set_name, [bryxfr.shadowtopics.cron.prune]]
         tags: [{ name: cron.task }]
+
+    bryxfr.shadowtopics.support:
+        class: bryxfr\shadowtopics\event\support
+        arguments: ['@language', '@template']
+        tags:
+            - { name: event.listener }

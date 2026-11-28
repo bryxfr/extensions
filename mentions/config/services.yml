@@ -40,3 +40,9 @@ services:
             - [set_user_loader, ['@user_loader']]
         tags:
             - { name: notification.type }
+
+    bryxfr.mentions.support:
+        class: bryxfr\mentions\event\support
+        arguments: ['@language', '@template']
+        tags:
+            - { name: event.listener }

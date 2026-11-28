@@ -8,3 +8,9 @@ services:
         arguments: ['@config', '@bryxfr.seourls.names', '@request']
         tags:
             - { name: event.listener }
+
+    bryxfr.seourls.support:
+        class: bryxfr\seourls\event\support
+        arguments: ['@language', '@template']
+        tags:
+            - { name: event.listener }

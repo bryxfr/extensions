@@ -3,3 +3,9 @@ services:
         class: bryxfr\autopolls\event\listener
         arguments: ['@config', '@config_text', '@dbal.conn', '%core.root_path%', '%core.php_ext%', '@request']
         tags: [{ name: event.listener }]
+
+    bryxfr.autopolls.support:
+        class: bryxfr\autopolls\event\support
+        arguments: ['@language', '@template']
+        tags:
+            - { name: event.listener }

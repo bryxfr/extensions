@@ -3,3 +3,9 @@ services:
         class: bryxfr\readreceipts\event\listener
         arguments: ['@config', '@dbal.conn', '@language', '@request', '@template', '@user']
         tags: [{ name: event.listener }]
+
+    bryxfr.readreceipts.support:
+        class: bryxfr\readreceipts\event\support
+        arguments: ['@language', '@template']
+        tags:
+            - { name: event.listener }

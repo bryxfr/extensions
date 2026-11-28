@@ -9,3 +9,9 @@ services:
             - '@log'
         tags:
             - { name: event.listener }
+
+    bryxfr.sessionip.support:
+        class: bryxfr\sessionip\event\support
+        arguments: ['@language', '@template']
+        tags:
+            - { name: event.listener }

@@ -22,3 +22,9 @@ services:
         calls:
             - [set_name, [bryxfr.recyclebin.cron.purge]]
         tags: [{ name: cron.task }]
+
+    bryxfr.recyclebin.support:
+        class: bryxfr\recyclebin\event\support
+        arguments: ['@language', '@template']
+        tags:
+            - { name: event.listener }
