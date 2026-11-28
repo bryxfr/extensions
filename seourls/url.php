@@ -58,7 +58,7 @@ class url
 	/** phpBB pages whose links are rewritten. */
 	public static function scripts(): array
 	{
-		return array('viewforum.php', 'viewtopic.php', 'memberlist.php', 'viewonline.php', 'search.php', 'ucp.php',
+		return array('index.php', 'viewforum.php', 'viewtopic.php', 'memberlist.php', 'viewonline.php', 'search.php', 'ucp.php',
 			'posting.php', 'report.php', 'mcp.php', 'download/file.php');
 	}
 
@@ -172,6 +172,10 @@ class url
 
 		switch ($script)
 		{
+			case 'index.php':
+				// Board index: the board root, without index.php.
+				return array('path' => '', 'rest' => $params);
+
 			case 'viewforum.php':
 				$forum = self::number(self::param($params, 'f'));
 

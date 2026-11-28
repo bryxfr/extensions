@@ -204,6 +204,18 @@ class listener implements EventSubscriberInterface
 		{
 			return;
 		}
+
+		// Board index requested as index.php: board root, parameters kept.
+		if ($script === 'index.php')
+		{
+			if (str_ends_with((string) parse_url($this->uri(), PHP_URL_PATH), '/index.php'))
+			{
+				$query = (string) parse_url($this->uri(), PHP_URL_QUERY);
+				$this->redirect($this->base_path() . '/' . ($query !== '' ? '?' . $query : ''));
+			}
+
+			return;
+		}
 		$get = $this->get();
 		$mode = is_string($get['mode'] ?? null) ? $get['mode'] : '';
 
@@ -316,11 +328,17 @@ class listener implements EventSubscriberInterface
 				: rawurlencode($pair[0]) . ($pair[1] === null ? '' : '=' . rawurlencode($pair[1]));
 		}
 
+		$this->redirect($this->base_path() . '/' . $pretty['path'] . ($query ? '?' . implode('&', $query) : '') . $anchor);
+	}
+
+	/** Permanent redirect (301). */
+	private function redirect(string $location): void
+	{
 		if (function_exists('garbage_collection'))
 		{
 			garbage_collection();
 		}
-		header('Location: ' . $this->base_path() . '/' . $pretty['path'] . ($query ? '?' . implode('&', $query) : '') . $anchor, true, 301);
+		header('Location: ' . $location, true, 301);
 		exit;
 	}
 

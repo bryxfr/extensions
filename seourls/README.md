@@ -4,6 +4,7 @@ Short, readable URLs for phpBB 3.3, with English words:
 
 | Page | URL |
 |---|---|
+| Board index | `/` (without `index.php`) |
 | Forum | `/f3-forum-name`, page 2: `/f3p25-forum-name` |
 | Topic | `/t12-topic-title`, page 2: `/t12p20-topic-title` |
 | Post | `/p45` (redirected to `/t12p20-topic-title#p45`) |
