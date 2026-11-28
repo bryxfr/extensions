@@ -187,7 +187,7 @@ class listener implements EventSubscriberInterface
 
 	/**
 	 * Pages without a title to read: badly written readable URL (/Login/, /U5/) to its exact URL; old phpBB URL of the
-	 * public pages (profile, team, member list, who is online) to the readable URL.
+	 * public pages (profile, team, member list, who is online, search, contact, login, register, terms, privacy) to the readable URL.
 	 */
 	public function common(): void
 	{
@@ -224,8 +224,9 @@ class listener implements EventSubscriberInterface
 			return;
 		}
 
-		if ($this->tail() === null && !($script === 'viewonline.php'
-			|| ($script === 'memberlist.php' && in_array($mode, array('', 'viewprofile', 'team'), true))))
+		if ($this->tail() === null && !($script === 'viewonline.php' || $script === 'search.php'
+			|| ($script === 'memberlist.php' && in_array($mode, array('', 'viewprofile', 'team', 'contactadmin'), true))
+			|| ($script === 'ucp.php' && !isset($get['i']) && in_array($mode, array('login', 'register', 'terms', 'privacy'), true))))
 		{
 			return;
 		}
