@@ -284,7 +284,19 @@ class listener implements EventSubscriberInterface
 	/** Group visible to everyone: title checked (hidden and unknown groups keep the requested URL). */
 	public function group_check(): void
 	{
-		if ($this->script() !== 'memberlist.php' || !$this->redirectable())
+		if ($this->script() !== 'memberlist.php')
+		{
+			return;
+		}
+		$group = $this->group_form();
+
+		if ($group !== null)
+		{
+			$pretty = url::build('memberlist.php', array(array('mode', 'group'), array('g', (string) $group)), array($this->names, 'get'));
+			$this->redirect($this->base_path() . '/' . $pretty['path'], 303);
+		}
+
+		if (!$this->redirectable())
 		{
 			return;
 		}
@@ -331,15 +343,35 @@ class listener implements EventSubscriberInterface
 		$this->redirect($this->base_path() . '/' . $pretty['path'] . ($query ? '?' . implode('&', $query) : '') . $anchor);
 	}
 
-	/** Permanent redirect (301). */
-	private function redirect(string $location): void
+	/** Redirect, permanent (301) by default. */
+	private function redirect(string $location, int $status = 301): void
 	{
 		if (function_exists('garbage_collection'))
 		{
 			garbage_collection();
 		}
-		header('Location: ' . $location, true, 301);
+		header('Location: ' . $location, true, $status);
 		exit;
+	}
+
+	/** Group chosen in the form of the profile page (posted to memberlist.php?mode=group): its id, or null. */
+	private function group_form(): ?int
+	{
+		if (!$this->active() || $this->request->server('REQUEST_METHOD', 'GET') !== 'POST' || $this->request->is_ajax())
+		{
+			return null;
+		}
+		$get = $this->get();
+		$post = $this->request->get_super_global(\phpbb\request\request_interface::POST);
+
+		if (($get['mode'] ?? '') !== 'group' || isset($get['g']) || !isset($post['g']) || !is_string($post['g'])
+			|| array_diff(array_keys($post), array('g', 'submit', 'sid')) !== array())
+		{
+			return null;
+		}
+		$group = (int) $post['g'];
+
+		return $group > 0 && $this->names->group_public($group) ? $group : null;
 	}
 
 	/** Readable URL received with a parameter already given by its path (/u2?mode=viewprofile&u=2): to clean. */

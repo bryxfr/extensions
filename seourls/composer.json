@@ -3,7 +3,7 @@
 	"type": "phpbb-extension",
 	"description": "Short, readable URLs for phpBB: /f3-forum-name, /t12-topic-title, /u5, /g7-group-name, /search, /login... Old URLs and wrong titles are redirected (301) to the expected URL. No core file edited.",
 	"homepage": "https://github.com/bryxfr/extensions",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"time": "2026-11-28",
 	"license": "GPL-2.0-only",
 	"authors": [
