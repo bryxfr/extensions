@@ -30,7 +30,7 @@ Short, readable URLs for phpBB 3.3, with English words:
 
 With Apache, the rules are added automatically to the `.htaccess` file of your board when the extension is enabled, and removed when it is disabled (between `# BEGIN bryxfr/seourls` and `# END bryxfr/seourls`). If the file cannot be written, paste the lines of `contrib/htaccess.txt` right after `RewriteEngine on`. With nginx, add the lines of `contrib/nginx.txt` to the server block of your board.
 
-If the rules are missing, a readable URL reaches the phpBB router: the visitor is sent to the phpBB page, and links go back to phpBB URLs until the rules are in place (the first readable URL served by the rules turns them on again).
+If the rules go missing (extension files updated without enabling it again, `.htaccess` replaced...), they are added again on the next visit. If they cannot be written or the server ignores them, visitors are sent to the phpBB page and links go back to phpBB URLs, without error pages.
 
 ## Uninstall
 

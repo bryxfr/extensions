@@ -44,7 +44,8 @@ class listener implements EventSubscriberInterface
 	public function __construct(
 		private readonly \phpbb\config\config $config,
 		private readonly \bryxfr\seourls\names $names,
-		private readonly \phpbb\request\request_interface $request
+		private readonly \phpbb\request\request_interface $request,
+		private readonly string $root_path
 	)
 	{
 	}
@@ -192,8 +193,9 @@ class listener implements EventSubscriberInterface
 	{
 		$script = $this->script();
 
-		// Readable URL served by a phpBB page: the web server rules are in place again.
-		if (!empty($this->config[self::FALLBACK]) && $script !== '' && $this->received() !== null)
+		// Readable URL served by a phpBB page, or rules written now (missing after an update): readable links again.
+		if (!empty($this->config[self::FALLBACK]) && (($script !== '' && $this->received() !== null)
+			|| (new \bryxfr\seourls\htaccess($this->root_path, $this->root_path . 'ext/bryxfr/seourls/'))->add() === \bryxfr\seourls\htaccess::WRITTEN))
 		{
 			$this->config->set(self::FALLBACK, 0);
 		}
@@ -397,6 +399,17 @@ class listener implements EventSubscriberInterface
 
 		if ($target === null)
 		{
+			return;
+		}
+		$request = $event->getRequest();
+
+		// Rules missing (extension updated without being enabled again, file restored...): added now, same URL again.
+		// Rules already there but ignored by the server: phpBB URLs (no loop).
+		if ((new \bryxfr\seourls\htaccess($this->root_path, $this->root_path . 'ext/bryxfr/seourls/'))->add() === \bryxfr\seourls\htaccess::WRITTEN)
+		{
+			$query_string = (string) $request->getQueryString();
+			$event->setResponse(new RedirectResponse($this->board() . '/' . ltrim((string) $request->getPathInfo(), '/') . ($query_string !== '' ? '?' . $query_string : ''), 302));
+
 			return;
 		}
 		$this->config->set(self::FALLBACK, 1);

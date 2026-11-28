@@ -21,10 +21,6 @@ if (!defined('IN_PHPBB'))
  */
 class ext extends \phpbb\extension\base
 {
-	/** Markers around the rules in the .htaccess file. */
-	const BEGIN = '# BEGIN bryxfr/seourls';
-	const END = '# END bryxfr/seourls';
-
 	/** phpBB 3.3 and PHP 8.1 or later. */
 	public function is_enableable()
 	{
@@ -61,49 +57,18 @@ class ext extends \phpbb\extension\base
 		return parent::purge_step($old_state);
 	}
 
-	/** Rules added after "RewriteEngine on" (true) or removed (false); nothing happens when the file cannot be written. */
 	private function htaccess(bool $add): void
 	{
-		$file = $this->container->getParameter('core.root_path') . '.htaccess';
+		$rules = new htaccess($this->container->getParameter('core.root_path'), $this->extension_path);
 
-		if (!is_file($file) || !is_readable($file) || !is_writable($file))
+		if (!$add)
 		{
-			return;
+			$rules->remove();
 		}
-		$content = (string) file_get_contents($file);
-		$eol = strpos($content, "\r\n") !== false ? "\r\n" : "\n";
-		$cleaned = (string) preg_replace('~^[ \t]*' . preg_quote(self::BEGIN, '~') . '.*?' . preg_quote(self::END, '~') . '[ \t]*\R?~ms', '', $content);
-
-		if ($add)
-		{
-			$rules = $this->rules();
-
-			if ($rules === array() || !preg_match('~^[ \t]*RewriteEngine[ \t]+on[ \t]*\R~mi', $cleaned, $match, PREG_OFFSET_CAPTURE))
-			{
-				return;
-			}
-			$at = $match[0][1] + strlen($match[0][0]);
-			$block = self::BEGIN . $eol . implode($eol, $rules) . $eol . self::END . $eol;
-			$cleaned = substr($cleaned, 0, $at) . $block . substr($cleaned, $at);
-		}
-
-		if ($cleaned !== $content)
-		{
-			file_put_contents($file, $cleaned, LOCK_EX);
-		}
-
-		if ($add && isset($this->container->get('config')['bryxfr_seourls_fallback']))
+		else if ($rules->add() !== htaccess::FAILED && isset($this->container->get('config')['bryxfr_seourls_fallback']))
 		{
 			// Rules in place: readable links again.
 			$this->container->get('config')->set('bryxfr_seourls_fallback', 0);
 		}
-	}
-
-	/** Rewrite lines of contrib/htaccess.txt. */
-	private function rules(): array
-	{
-		$lines = @file($this->extension_path . 'contrib/htaccess.txt', FILE_IGNORE_NEW_LINES);
-
-		return is_array($lines) ? array_values(array_filter($lines, static fn (string $line): bool => str_starts_with($line, 'Rewrite'))) : array();
 	}
 }

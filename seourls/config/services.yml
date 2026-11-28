@@ -5,7 +5,7 @@ services:
 
     bryxfr.seourls.listener:
         class: bryxfr\seourls\event\listener
-        arguments: ['@config', '@bryxfr.seourls.names', '@request']
+        arguments: ['@config', '@bryxfr.seourls.names', '@request', '%core.root_path%']
         tags:
             - { name: event.listener }
 
