@@ -22,7 +22,7 @@
 		"php": ">=8.1"
 	},
 	"extra": {
-		"display-name": "Mentions by phpBBHost.com",
+		"display-name": "phpBBHost.com - Mentions",
 		"soft-require": {
 			"phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
 		}
