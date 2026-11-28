@@ -19,9 +19,12 @@ if (empty($lang) || !is_array($lang))
 }
 
 $lang = array_merge($lang, array(
-	'BRYXFR_SUPPORT'			=> 'Soutien',
-	'BRYXFR_SUPPORT_EXPLAIN'	=> 'Si vous aimez cette extension, merci de soutenir son développement :',
-	'BRYXFR_SUPPORT_DONATE'		=> 'Faire un don',
-	'BRYXFR_SUPPORT_COMMUNITY'	=> 'Devenir membre de %s',
-	'BRYXFR_SUPPORT_HELP'		=> 'Aide / Support',
+	'BRYXFR_SUPPORT'					=> 'Vous aimez cette extension ?',
+	'BRYXFR_SUPPORT_EXPLAIN'			=> 'Aidez-la à grandir en un clic.',
+	'BRYXFR_SUPPORT_DONATE'				=> 'Faire un don',
+	'BRYXFR_SUPPORT_DONATE_EXPLAIN'		=> 'Chaque don finance le temps qu’on y passe.',
+	'BRYXFR_SUPPORT_COMMUNITY'			=> 'Devenir membre de %s',
+	'BRYXFR_SUPPORT_COMMUNITY_EXPLAIN'	=> 'Forums gratuits, entraide et nouveautés.',
+	'BRYXFR_SUPPORT_HELP'				=> 'Aide / Support',
+	'BRYXFR_SUPPORT_HELP_EXPLAIN'		=> 'Une question, un bug ? Écrivez-nous.',
 ));

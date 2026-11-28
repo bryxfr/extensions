@@ -1,18 +1,45 @@
 {% if BRYXFR_SUPPORT_EXT == 'memberavatar' %}
-<fieldset class="bryxfr-support">
-	<legend>{{ lang('BRYXFR_SUPPORT') }}</legend>
-	<p>{{ lang('BRYXFR_SUPPORT_EXPLAIN') }}</p>
-	<p>
-		{% if U_BRYXFR_SUPPORT_DONATE %}<a class="bryxfr-support-button bryxfr-support-donate" href="{{ U_BRYXFR_SUPPORT_DONATE }}" target="_blank" rel="noopener">&#128153; {{ lang('BRYXFR_SUPPORT_DONATE') }}</a>{% endif %}
-		{% if U_BRYXFR_SUPPORT_COMMUNITY %}<a class="bryxfr-support-button bryxfr-support-community" href="{{ U_BRYXFR_SUPPORT_COMMUNITY }}" target="_blank" rel="noopener">&#127757; {{ lang('BRYXFR_SUPPORT_COMMUNITY', BRYXFR_SUPPORT_COMMUNITY) }}</a>{% endif %}
-		{% if U_BRYXFR_SUPPORT_HELP %}<a class="bryxfr-support-button bryxfr-support-help" href="{{ U_BRYXFR_SUPPORT_HELP }}" target="_blank" rel="noopener">&#128172; {{ lang('BRYXFR_SUPPORT_HELP') }}</a>{% endif %}
-	</p>
-</fieldset>
+<div class="bryxfr-support">
+	<div class="bryxfr-support-head">
+		<strong>{{ lang('BRYXFR_SUPPORT') }}</strong>
+		<span>{{ lang('BRYXFR_SUPPORT_EXPLAIN') }}</span>
+	</div>
+	<div class="bryxfr-support-grid">
+		{% if U_BRYXFR_SUPPORT_DONATE %}
+		<a class="bryxfr-support-tile bryxfr-support-donate" href="{{ U_BRYXFR_SUPPORT_DONATE }}" target="_blank" rel="noopener">
+			<span class="bryxfr-support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.9 4.5 6.6 4.5c2.1 0 3.6 1.1 4.4 2.5.8-1.4 2.3-2.5 4.4-2.5 3.7 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+			<span class="bryxfr-support-text"><b>{{ lang('BRYXFR_SUPPORT_DONATE') }}</b><small>{{ lang('BRYXFR_SUPPORT_DONATE_EXPLAIN') }}</small></span>
+		</a>
+		{% endif %}
+		{% if U_BRYXFR_SUPPORT_COMMUNITY %}
+		<a class="bryxfr-support-tile bryxfr-support-community" href="{{ U_BRYXFR_SUPPORT_COMMUNITY }}" target="_blank" rel="noopener">
+			<span class="bryxfr-support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.9 0-7 2-7 4.5V20h14v-2.5C16 15 12.9 13 9 13zm8 0c-.6 0-1.2.1-1.7.2 1.6 1.1 2.7 2.6 2.7 4.3V20h4v-2.5c0-2.5-2.2-4.5-5-4.5z"/></svg></span>
+			<span class="bryxfr-support-text"><b>{{ lang('BRYXFR_SUPPORT_COMMUNITY', BRYXFR_SUPPORT_COMMUNITY) }}</b><small>{{ lang('BRYXFR_SUPPORT_COMMUNITY_EXPLAIN') }}</small></span>
+		</a>
+		{% endif %}
+		{% if U_BRYXFR_SUPPORT_HELP %}
+		<a class="bryxfr-support-tile bryxfr-support-help" href="{{ U_BRYXFR_SUPPORT_HELP }}" target="_blank" rel="noopener">
+			<span class="bryxfr-support-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2v2zm1.8-6.6-.9.9c-.6.6-.9 1.1-.9 2.2h-2v-.5c0-1 .4-1.9 1.1-2.6l1.2-1.2c.4-.4.6-.9.6-1.4a2 2 0 0 0-4 0H8a4 4 0 1 1 8 0c0 .9-.4 1.8-1.2 2.6z"/></svg></span>
+			<span class="bryxfr-support-text"><b>{{ lang('BRYXFR_SUPPORT_HELP') }}</b><small>{{ lang('BRYXFR_SUPPORT_HELP_EXPLAIN') }}</small></span>
+		</a>
+		{% endif %}
+	</div>
+</div>
 <style>
-	.bryxfr-support-button { display: inline-block; margin: 4px 6px 4px 0; padding: 8px 14px; border-radius: 4px; font-weight: bold; text-decoration: none !important; }
-	.bryxfr-support-donate { background: #2a6eb0; color: #fff !important; }
-	.bryxfr-support-community { background: #2e8b3a; color: #fff !important; }
-	.bryxfr-support-help { background: #e2e2e2; color: #222 !important; }
-	.bryxfr-support-button:hover { opacity: .85; }
+	.bryxfr-support { clear: both; margin: 20px 0 10px; padding: 18px 20px; border-radius: 10px; background: linear-gradient(120deg, #f4f8fc 0%, #eef6f0 100%); border: 1px solid #d5e1ec; }
+	.bryxfr-support-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 14px; }
+	.bryxfr-support-head strong { font-size: 1.25em; color: #1d3f5e; }
+	.bryxfr-support-head span { color: #4c5d6c; }
+	.bryxfr-support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+	.bryxfr-support-tile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 8px; background: #fff; border: 1px solid #dfe6ec; border-left: 4px solid var(--bryxfr-accent); color: #22303c !important; text-decoration: none !important; transition: transform .15s, box-shadow .15s; }
+	.bryxfr-support-tile:hover, .bryxfr-support-tile:focus { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(29, 63, 94, .12); }
+	.bryxfr-support-icon { flex: 0 0 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bryxfr-accent); }
+	.bryxfr-support-icon svg { width: 20px; height: 20px; fill: #fff; }
+	.bryxfr-support-text { display: flex; flex-direction: column; gap: 2px; }
+	.bryxfr-support-text b { font-size: 1.1em; }
+	.bryxfr-support-text small { color: #5b6873; font-size: .95em; }
+	.bryxfr-support-donate { --bryxfr-accent: #d9466f; }
+	.bryxfr-support-community { --bryxfr-accent: #2f8f5b; }
+	.bryxfr-support-help { --bryxfr-accent: #3b6fb6; }
 </style>
 {% endif %}
