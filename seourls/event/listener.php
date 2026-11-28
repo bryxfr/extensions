@@ -12,6 +12,9 @@ namespace bryxfr\seourls\event;
 
 use bryxfr\seourls\url;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpKernel\KernelEvents;
 
 if (!defined('IN_PHPBB'))
 {
@@ -26,6 +29,9 @@ if (!defined('IN_PHPBB'))
  */
 class listener implements EventSubscriberInterface
 {
+	/** Set when a readable URL reached the phpBB router: the web server rules are missing. */
+	public const FALLBACK = 'bryxfr_seourls_fallback';
+
 	/** @var bool Link being rewritten (append_sid called for the readable URL) */
 	private $busy = false;
 
@@ -47,6 +53,8 @@ class listener implements EventSubscriberInterface
 	{
 		return array(
 			'core.common'								=> 'common',
+			// Before the phpBB "page not found" message.
+			KernelEvents::EXCEPTION						=> array('not_found', 10),
 			// Late, so other extensions changing links run first.
 			'core.append_sid'							=> array('append_sid', -1000),
 			'core.pagination_generate_page_link'		=> 'pagination',
@@ -183,6 +191,12 @@ class listener implements EventSubscriberInterface
 	public function common(): void
 	{
 		$script = $this->script();
+
+		// Readable URL served by a phpBB page: the web server rules are in place again.
+		if (!empty($this->config[self::FALLBACK]) && $script !== '' && $this->received() !== null)
+		{
+			$this->config->set(self::FALLBACK, 0);
+		}
 
 		if ($script === '' || in_array($script, array('viewforum.php', 'viewtopic.php'), true) || !$this->redirectable())
 		{
@@ -362,7 +376,42 @@ class listener implements EventSubscriberInterface
 	/** Readable URLs only when URL rewriting is enabled (ACP, Server settings) and the web server rules are in place. */
 	private function active(): bool
 	{
-		return !empty($this->config['enable_mod_rewrite']);
+		return !empty($this->config['enable_mod_rewrite']) && empty($this->config[self::FALLBACK]);
+	}
+
+	/**
+	 * Readable URL that reached the phpBB router (app.php) because the web server rules are missing: links go back to
+	 * phpBB URLs until the rules are added, and this request is sent to the phpBB page (302).
+	 */
+	public function not_found($event): void
+	{
+		$exception = method_exists($event, 'getThrowable') ? $event->getThrowable() : $event->getException();
+
+		if (!$exception instanceof NotFoundHttpException)
+		{
+			return;
+		}
+		$tail = rawurldecode(ltrim((string) $event->getRequest()->getPathInfo(), '/'));
+		$query = $event->getRequest()->query->all();
+		$target = $tail === '' ? null : url::parse($tail, $query);
+
+		if ($target === null)
+		{
+			return;
+		}
+		$this->config->set(self::FALLBACK, 1);
+		$params = http_build_query(array_merge(array_diff_key($query, array('logout' => 0)), $target['params']), '', '&', PHP_QUERY_RFC3986);
+		$event->setResponse(new RedirectResponse($this->board() . '/' . $target['entry'] . ($params !== '' ? '?' . $params : ''), 302));
+	}
+
+	/** Readable path of the received URL, whatever the state of the extension, or null. */
+	private function received(): ?string
+	{
+		$path = rawurldecode((string) parse_url($this->uri(), PHP_URL_PATH));
+		$base = $this->base_path() . '/';
+		$tail = str_starts_with($path, $base) ? substr($path, strlen($base)) : '';
+
+		return $tail !== '' && url::parse($tail) !== null ? $tail : null;
 	}
 
 	/** Received URL, as sent by the browser (the web server rewrites it to the phpBB page). */
@@ -376,10 +425,7 @@ class listener implements EventSubscriberInterface
 	{
 		if ($this->tail === null)
 		{
-			$path = rawurldecode((string) parse_url($this->uri(), PHP_URL_PATH));
-			$base = $this->base_path() . '/';
-			$tail = str_starts_with($path, $base) ? substr($path, strlen($base)) : '';
-			$this->tail = $tail !== '' && url::parse($tail) !== null ? $tail : '';
+			$this->tail = $this->received() ?? '';
 		}
 
 		return $this->tail === '' ? null : $this->tail;

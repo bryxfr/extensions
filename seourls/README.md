@@ -34,6 +34,8 @@ Short, readable URLs for phpBB 3.3, with English words:
 
 Without step 3, the extension does nothing: links keep their phpBB URLs.
 
+If the web server rules are missing, a readable URL reaches the phpBB router: the visitor is sent to the phpBB page, and links go back to phpBB URLs until the rules are added (the first readable URL served by the rules turns them on again).
+
 ## Uninstall
 
 Disable the extension in the ACP, then remove the web server rules.
