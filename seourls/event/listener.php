@@ -373,10 +373,10 @@ class listener implements EventSubscriberInterface
 		return $this->board ??= generate_board_url();
 	}
 
-	/** Readable URLs only when URL rewriting is enabled (ACP, Server settings) and the web server rules are in place. */
+	/** Readable URLs, unless the web server rules were found missing. */
 	private function active(): bool
 	{
-		return !empty($this->config['enable_mod_rewrite']) && empty($this->config[self::FALLBACK]);
+		return empty($this->config[self::FALLBACK]);
 	}
 
 	/**

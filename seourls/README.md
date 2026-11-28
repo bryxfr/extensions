@@ -21,24 +21,20 @@ Short, readable URLs for phpBB 3.3, with English words:
 
 - phpBB 3.3.x
 - PHP 8.1 or later
-- Apache with mod_rewrite, or nginx
+- Apache with mod_rewrite (rules added automatically), or nginx
 
 ## Installation
 
 1. Copy the extension to `ext/bryxfr/seourls/`.
-2. Add the web server rules:
-   - Apache: paste the lines of `contrib/htaccess.txt` in the `.htaccess` file at the root of your board, right after `RewriteEngine on`, before the phpBB rules.
-   - nginx: add the lines of `contrib/nginx.txt` to the server block of your board.
-3. In the ACP, *General › Server settings*, set **Enable URL Rewriting** to *Yes*.
-4. In the ACP, *Customise › Manage extensions*, enable **SEO URLs**.
+2. In the ACP, *Customise › Manage extensions*, enable **SEO URLs**.
 
-Without step 3, the extension does nothing: links keep their phpBB URLs.
+With Apache, the rules are added automatically to the `.htaccess` file of your board when the extension is enabled, and removed when it is disabled (between `# BEGIN bryxfr/seourls` and `# END bryxfr/seourls`). If the file cannot be written, paste the lines of `contrib/htaccess.txt` right after `RewriteEngine on`. With nginx, add the lines of `contrib/nginx.txt` to the server block of your board.
 
-If the web server rules are missing, a readable URL reaches the phpBB router: the visitor is sent to the phpBB page, and links go back to phpBB URLs until the rules are added (the first readable URL served by the rules turns them on again).
+If the rules are missing, a readable URL reaches the phpBB router: the visitor is sent to the phpBB page, and links go back to phpBB URLs until the rules are in place (the first readable URL served by the rules turns them on again).
 
 ## Uninstall
 
-Disable the extension in the ACP, then remove the web server rules.
+Disable the extension in the ACP: the rules are removed from the `.htaccess` file (with nginx, remove them by hand).
 
 ## License
 
