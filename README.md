@@ -1,6 +1,8 @@
-# phpBB extensions by Bryx
+# phpBB extensions by phpBBHost.com
 
-Extensions for phpBB 3.3 (PHP 8.1 or later). Each folder is installed as `ext/bryxfr/<name>/`.
+Free extensions for phpBB 3.3, made by Bryx for [phpBBHost.com](https://www.phpbbhost.com/), a free and non-profit phpBB forum host. Each folder is one extension, installed as `ext/bryxfr/<name>/`.
+
+## Extensions
 
 | Extension | What it does |
 |---|---|
@@ -18,6 +20,21 @@ Extensions for phpBB 3.3 (PHP 8.1 or later). Each folder is installed as `ext/br
 2. In the ACP, *Customise › Manage extensions*, enable it.
 
 Read the README of each extension for its settings.
+
+## Requirements
+
+- phpBB 3.3.x (`readreceipts`: 3.3.16 or later)
+- PHP 8.1 or later
+
+## Support
+
+- Help and bug reports: [phpBBHost.com support forum](https://www.phpbbhost.com/forum/f9-support)
+- Community: [phpBBHost.com forum](https://www.phpbbhost.com/forum)
+- Donate: [stripe.com/@phpbbhost](https://stripe.com/@phpbbhost)
+
+## Contributing
+
+Rules for contributors and coding agents are in [AGENTS.md](AGENTS.md): phpBB coding guidelines, no core file edited, English and French language packs, tested on a clean phpBB 3.3 board.
 
 ## License
 
