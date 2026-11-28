@@ -31,7 +31,7 @@ class support implements EventSubscriberInterface
 	const COMMUNITY_NAME = 'phpBBHost';
 
 	/** Help and support. */
-	const SUPPORT_URL = 'https://www.phpbbhost.com/f9-support';
+	const SUPPORT_URL = 'https://www.phpbbhost.com/forum/f9-support';
 
 	public function __construct(
 		private readonly \phpbb\language\language $language,
