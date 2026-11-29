@@ -2,6 +2,8 @@
 
 phpBB extension that automatically deletes the redirect links ("shadow topics") left in the former location of a moved topic, after a number of days chosen by the board. Forum counters are resynchronised.
 
+phpBB only leaves such a link when the moderator ticks "Leave shadow topic in old forum" while moving the topic. Topics moved without this option leave no link, so there is nothing to delete.
+
 ## Requirements
 
 - phpBB 3.3.0 or newer (3.3.x)

@@ -1,9 +1,9 @@
 {
     "name": "bryxfr/shadowtopics",
     "type": "phpbb-extension",
-    "description": "Automatically deletes the redirect links left in the former location of moved topics after a number of days set in the ACP (General > Post settings), and resynchronises forum counters.",
+    "description": "Automatically deletes the redirect links (optional in phpBB, left only when the moderator ticks \"Leave shadow topic in old forum\") in the former location of moved topics after a number of days set in the ACP (General > Post settings), and resynchronises forum counters.",
     "homepage": "https://github.com/bryxfr/extensions",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "time": "2026-11-28",
     "license": "GPL-2.0-only",
     "authors": [
