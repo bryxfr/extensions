@@ -7,7 +7,6 @@ Free extensions for phpBB 3.3, made by Bryx for [phpBBHost.com](https://www.phpb
 | Extension | What it does |
 |---|---|
 | [autopolls](autopolls/) | Pre-filled poll for new topics in chosen forums. |
-| [memberavatar](memberavatar/) | Avatar of each member in the member list and on the team page. |
 | [mentions](mentions/) | Mention a member with @username, the member is notified. |
 | [readreceipts](readreceipts/) | The author of a private message sees whether and when each recipient read it. |
 | [recyclebin](recyclebin/) | Deleted topics, posts and forums go to a recycle bin and can be restored. |
